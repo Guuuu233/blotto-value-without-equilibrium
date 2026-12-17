@@ -1,0 +1,402 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx,booktabs,array}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Value Without Equilibrium in the Continuous Colonel Blotto Game with Split Ties},pdfauthor={Dawei Liu}}
+\usepackage[capitalise,noabbrev]{cleveref}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=3pt}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{lemma}{Lemma}[section]
+\theoremstyle{definition}
+\newtheorem{example}{Example}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{conjecture}{Conjecture}{Conjectures}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\Bs}{B^*}
+\newcommand{\mstar}{m^*}
+\newcommand{\Omegao}{\Omega^{\circ}}
+\newcommand{\1}{\mathbf 1}
+
+\title{Value Without Equilibrium in the Continuous Colonel Blotto Game with Split Ties}
+\author{Dawei Liu\\[2pt] \normalsize Shanxi Normal University}
+\date{Version 1.0.0, 17 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the continuous Colonel Blotto game with $n$ battlefields, common battlefield values $v_1,\dots,v_n$ summing to one, an additive payoff, budgets $1$ and $b<1$, and ties split equally. On an explicit parameter set $\Omega$ the value has the closed form $V=\Bs=\lambda b$, where $\lambda$ is the unique root of a one-dimensional monotone spending equation and the battlefields with $v_i>\Bs$ are capped. There the weaker player has an exact optimal strategy, while the stronger player has $\varepsilon$-optimal strategies for every $\varepsilon>0$. Our main result gives two sufficient counting conditions on the capped battlefields under which the stronger player has no optimal strategy, so that the game has a value but no exact Nash equilibrium. The parameters satisfying these conditions contain a non-empty open set, and in the fully capped case one of the conditions does not depend on the values and reduces to explicit intervals of $b$. Finally, $\Bs$ is Schur-concave in the value vector; for two parameter points in $\Omega$, a more concentrated value vector therefore gives the weaker player a lower value.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Two players allocate divisible resources across $n$ battlefields. Battlefield $i$ is worth $v_i$ to whoever allocates more; a tie splits $v_i$ equally. The stronger player S has budget $1$ and the weaker player W has budget $b\in(0,1)$. Since \citet{Borel1921} and \citet{GrossWagner1950} the game has been solved in several parameter regions: \citet{Roberson2006} characterized equilibria with equal values and asymmetric budgets, and \citet{KovenockRoberson2021} characterized the associated General Lotto game with heterogeneous values.
+
+A recurring difficulty is that, in some regions, the stronger player's optimal Lotto marginal has an atom exactly at the weaker player's budget. Under a tie rule that favours the stronger player this atom is harmless, and \citet{Roberson2006} uses such a rule. Under split ties it is not optimal \citep[Theorem~4(iv) and discussion]{Hart2016}, and \citet[footnote~8]{KovenockRoberson2021} note that the tie rule must be chosen with care in this range. \citet[Corollary~2]{KovenockRoberson2021} show that in this range no Blotto equilibrium has the Lotto marginals, and leave the remaining configurations open. \citet{BichlerGhosh2026} prove that the game with split ties has a value for all parameters, construct exact equilibria when $\max_iv_i\le b/2$, and compute $\varepsilon$-equilibria in general; they note that the failure of standard existence theorems does not by itself rule out existence of an equilibrium.
+
+\paragraph{Question.} In the standard additive game with split ties, outside the region $\max_iv_i\le b/2$: what is the value, which player has optimal strategies, and when does an exact Nash equilibrium fail to exist?
+
+\paragraph{Contributions.} We build on the single-battlefield capped Lotto solution of \citet{Hart2016}, the joint-mixability results of \citet{WangWang2016} and \citet{PerchetRigolletLeGouic2024}, and the existence of the value \citep[see also \citealp{BarelliGovindanWilson2014}]{BichlerGhosh2026}. Non-existence of equilibrium in Blotto-type games has precedents: \citet[Remark~4.5]{BarelliGovindanWilson2014} exhibit a majority-rule Blotto game at a knife-edge resource ratio in which the value exists but no minimax strategy does, and the Sion--Wolfe game, which has no value, admits a two-battlefield Blotto interpretation with a head start \citep{AspectEwerhart2026}. Our claims concern the standard additive game with split ties:
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Exact value} (\cref{thm:value}). On the parameter set $\Omega$, $V=\Bs=\lambda b$; W's strategy $W^*$ is exactly optimal and S has $\varepsilon$-optimal strategies for every $\varepsilon>0$.
+\item \emph{Asymmetric existence of optimal strategies and non-existence of equilibrium} (\cref{thm:nonexist,cor:fullcap}). On the subdomain $\Omegao$, if some capped battlefield has $q_i>1/2$ or the capped battlefields satisfy $\sum_{i\in D}2q_i>\lceil1/b\rceil-1$, then S has no optimal strategy: the game has a value but no exact Nash equilibrium.
+\item \emph{The certified region} (\cref{prop:topology}, \cref{sec:related}). The set $R$ of parameters satisfying these conditions contains a non-empty open set but need not be open. Between the known existence region and $R$ lies a region where the question remains open (\cref{conj:main}).
+\item \emph{Concentration comparative statics} (\cref{thm:schur}). For fixed $n$ and $b$ with $nb>1$, $\Bs$ is Schur-concave in $v$; when both value vectors lie in $\Omega$, this compares the values of the two games.
+\end{enumerate}
+Items (2) and (3) are the main contributions. Throughout we distinguish the value of the game, exact optimal strategies, $\varepsilon$-optimal strategies and exact Nash equilibria. Proofs are in the Appendix.
+
+\section{The game}\label{sec:model}
+
+There are $n\ge2$ battlefields with values $v_i>0$, $\sum_iv_i=1$. Player S chooses $x\in\cX=\{x\in\R^n_+:\sum_ix_i\le1\}$ and player W chooses $y\in\cY=\{y\in\R^n_+:\sum_iy_i\le b\}$, $b\in(0,1)$. Mixed strategies are Borel probability measures on $\cX$ and $\cY$. W's payoff is
+\[
+\pi_W(y,x)=\sum_{i=1}^n v_i\Big[\1\{y_i>x_i\}+\tfrac12\1\{y_i=x_i\}\Big],\qquad \pi_S=1-\pi_W .
+\]
+Ties are split equally on every battlefield; this rule is kept throughout.
+
+The game has value $V$ if $\sup_W\inf_S\pi_W=\inf_S\sup_W\pi_W=V$. A strategy of W is \emph{optimal} if it guarantees at least $V$; a strategy of S is optimal if it holds W to at most $V$, and \emph{$\varepsilon$-optimal} if it holds W to at most $V+\varepsilon$. Because the game is constant-sum, an exact Nash equilibrium exists if and only if the value exists and both players have optimal strategies.
+
+\section{The spending function and the exact value}\label{sec:value}
+
+For $\lambda>0$ define the spending function and its sum
+\[
+s(v,\lambda)=\begin{cases}\dfrac{v}{2\lambda}, & v\le\lambda b,\\[2mm] b-\dfrac{\lambda b^2}{2v}, & v>\lambda b,\end{cases}\qquad F(\lambda)=\sum_{i=1}^n s(v_i,\lambda).
+\]
+$s(v,\lambda)$ is S's expected spending on a battlefield of value $v$ that keeps the slope of W's payoff on the continuous part of S's marginal at $\lambda$ per unit of resource (\cref{lem:slopes}; see \cref{fig:spending}). $F$ is continuous and strictly decreasing with $F(0+)=nb$ and $F(\infty)=0$, so $F(\lambda)=1$ has a unique root $\lambda=\lambda(v,b)$ if and only if $nb>1$ (\cref{lem:F}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.58\textwidth]{figures/fig1_spending.pdf}
+\caption{The spending function $s(\cdot,\lambda)$ for $b=0.55$, $\lambda=0.45$. It is linear up to the cap threshold $v=\lambda b=\Bs$ and strictly concave above it, staying below the budget $b$.}
+\label{fig:spending}
+\end{figure}
+
+\begin{definition}[derived quantities]\label{def:quantities}
+Given $nb>1$, let $\Bs=\lambda b$, $D=\{i:v_i>\Bs\}$ (capped battlefields), $M=\{i:v_i\le\Bs\}$, $k=|D|$, $V_D=\sum_{i\in D}v_i$ and $H_D=\sum_{i\in D}1/v_i$. Let
+\[
+q_i=1-\frac{\Bs}{v_i}\ (i\in D),\qquad c_i=\begin{cases}b,& i\in D,\\ v_i/\lambda,& i\in M,\end{cases}\qquad \kappa=\frac{b}{\sum_ic_i-1},\qquad p_i=\begin{cases}\kappa\Bs/v_i,& i\in D,\\ \kappa,& i\in M.\end{cases}
+\]
+\end{definition}
+Multiplying $F(\lambda)=1$ by $2\lambda$ gives $(b^2H_D/2)\lambda^2+(1-kb)\lambda-(1-V_D)/2=0$. For $k=n$, $V_D=1$, so the constant term vanishes; dividing by the non-zero factor $\lambda$ leaves the linear equation $(b^2H/2)\lambda+1-nb=0$, so $\lambda=2(nb-1)/(b^2H)$ with $H=\sum_i1/v_i$. The threshold defining $D$ is strict; at $v_i=\Bs$ both formulas give $q_i=0$ and $c_i=b$.
+
+\paragraph{Candidate strategies.} S's candidate marginals are $(1-q_i)\,U[0,b]+q_i\,\delta_b$ for $i\in D$ and $U[0,c_i]$ for $i\in M$. W's candidate marginals are $(1-p_i)\,\delta_0+p_i\,U[0,c_i]$ for every $i$. On a capped battlefield these are the capped single-battlefield Lotto solutions of \citet[Theorem~4(iv)]{Hart2016}; on uncapped battlefields they are the uniform marginals of \citet{KovenockRoberson2021} and \citet{PerchetRigolletLeGouic2024}.
+
+\paragraph{Domains.} Let
+\[
+\Omega=\Big\{(v,b):\ nb>1,\ \text{and either } k=0 \text{ or } (k-1)b+\textstyle\sum_{i\in M}c_i\ge1\Big\}.
+\]
+The inequality, called (C3), is equivalent to $\kappa\le1$ (\cref{prop:domainA}). Let $\Omegao\subset\Omega$ be the set of $(v,b)$ with $nb>1$, $v_i\ne\Bs$ for all $i$, (C3) holding strictly, and $p_i<1$ for all $i$. Note that $\Omegao$ is not the topological interior of $\Omega$.
+
+\begin{theorem}[exact value]\label{thm:value}
+Let $(v,b)\in\Omega$. Then the game has value $V=\Bs=\lambda b$. W has an exact optimal strategy $W^*$: a joint distribution with the candidate marginals and $\sum_iY_i=b$ almost surely. For every $\varepsilon>0$, S has a strategy that holds W to at most $\Bs+\varepsilon$.
+\end{theorem}
+
+The proof (\cref{app:value}) combines a lower bound for W with exact equality conditions (\cref{lem:L1}), the existence of the joint distributions on all of $\Omega$ by an inward approximation and the joint-mixability theorem of \citet{WangWang2016} (\cref{lem:J}), and an $\varepsilon$-optimal strategy for S obtained by a uniform small perturbation of the capped atoms (\cref{lem:K}). Whether S also has an exact optimal strategy is the subject of \cref{sec:nonexist}.
+
+\emph{Known special cases.} If $k=0$, then $\lambda=1/2$, $\Bs=b/2$ and $\max_iv_i\le b/2$; this is the coupling region in which \citet[Theorem~4.1]{BichlerGhosh2026} give exact equilibria. If $v_i=1/n$ and $k=n$, then $\Bs=2/n-2/(n^2b)$, the weak player's equilibrium payoff in \citet[Theorem~3]{Roberson2006}, as corrected in \citet{Roberson2010erratum}, which uses a tie rule favouring the strong player.
+
+\section{Value without equilibrium}\label{sec:nonexist}
+
+Let $\mstar(b)=\lceil1/b\rceil-1$, the largest integer $m$ with $mb<1$.
+
+\begin{theorem}[no optimal strategy for the strong player]\label{thm:nonexist}
+Let $(v,b)\in\Omegao$ with $D\ne\emptyset$. If
+\begin{enumerate}[label=(\Alph*)]
+\item $\max_{i\in D}q_i>1/2$ (equivalently, $v_i>2\Bs$ for some $i$), or
+\item $\sum_{i\in D}2q_i>\mstar(b)$,
+\end{enumerate}
+then S has no optimal strategy. Consequently the game has value $\Bs$, W has an exact optimal strategy, and the game has no exact Nash equilibrium.
+\end{theorem}
+
+\emph{Idea of the proof.} If S had an optimal strategy $X$, W's lower bound would hold with equality, which forces $X_i\le c_i$, $\sum_iX_i=1$ and $P(X_i=0)=0$ almost surely. Against the deviation $y=b\,e_j$, $j\in D$, optimality requires $P(X_j=b)\ge2q_j$: under split ties S needs twice the Lotto atom at $b$. On every realization at most $\mstar(b)$ battlefields can equal $b$, so $\sum_{j\in D}P(X_j=b)\le\mstar(b)$, and each $P(X_j=b)\le1$; (A) or (B) contradicts this.
+
+Since the counting step uses only $0\le a_j\le1$ and $\sum_ja_j\le\mstar$ for $a_j=P(X_j=b)$, conditions (A) and (B) are sufficient but not necessary.
+
+\begin{corollary}[fully capped case]\label{cor:fullcap}
+Let $(v,b)\in\Omegao$ with $D=\{1,\dots,n\}$. Then $\Bs=2(nb-1)/(bH)$, $\kappa=b/(nb-1)$, $p_i=2/(Hv_i)$, and
+\[
+\sum_i2q_i=2\Big(\frac2b-n\Big),
+\]
+which does not depend on $v$. Hence if $2(2/b-n)>\lceil1/b\rceil-1$, condition (B) holds and S has no optimal strategy, for every value vector in the fully capped part of $\Omegao$. On each piece $b\in[1/(m+1),1/m)$, where $\mstar=m$, the inequality reads $b<4/(2n+m)$.
+\end{corollary}
+
+In this slice condition (B) depends only on $n$ and $b$, whereas (A), which holds if and only if some $v_i>2\Bs$, depends on the values. Where (B) fails, an equilibrium may still fail to exist, through (A) or otherwise.
+
+\begin{table}[t]
+\centering
+\caption{Equal values $v_i=1/n$: the $b$-intervals on which condition (B) certifies non-existence. The fully capped region is $1/(n-1)<b<2/n$. Left endpoints are excluded: at $b=1/(n-1)$, $\kappa=1$ and the point lies on the boundary of $\Omega$.}
+\label{tab:intervals}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+$n$ & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
+\midrule
+$b\in$ & $(\tfrac12,\tfrac47)$ & $(\tfrac13,\tfrac25)$ & $(\tfrac14,\tfrac4{13})$ & $(\tfrac15,\tfrac4{15})$ & $(\tfrac16,\tfrac29)$ & $(\tfrac17,\tfrac4{21})$ & $(\tfrac18,\tfrac4{23})$ & $(\tfrac19,\tfrac2{13})$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/fig2_equal_values.pdf}
+\caption{Equal values, by $n$, against $nb$. The region boundaries are exact: $nb=n/(n-1)$ (tick), the right end of the interval in \cref{tab:intervals}, and $nb=2$. Hatched: no exact equilibrium (\cref{thm:nonexist}, condition (B)). Yellow: in $\Omegao$ with $D\neq\emptyset$ but not certified; the question is open. Blue: $D=\emptyset$, where exact equilibria are known. Grey: $1<nb<n/(n-1)$, outside $\Omega$. For $nb<1$ the strong player wins every battlefield (not shown). The non-existence interval is open at both ends. At its left end, $b=1/(n-1)$, $\kappa=1$ and the point lies on the boundary of $\Omega$, outside $\Omegao$, so \cref{thm:value} applies there but \cref{thm:nonexist} does not; the right end is excluded because the inequality in \cref{cor:fullcap} is strict. The point $nb=2$ has $v_i=\Bs$, hence $D=\emptyset$, and belongs to the existence region.}
+\label{fig:equal}
+\end{figure}
+
+\begin{example}\label{ex:n3}
+For $n=3$, $v=(1/3,1/3,1/3)$ and $b=11/20$: $\Bs=26/99$, $q_i=7/33$ and $\sum_i2q_i=14/11>1=\mstar(11/20)$. The value is $26/99$ and W has an optimal strategy, but S has none. With ties favouring S, Roberson's strategy with its atom at $b$ would be optimal and an equilibrium would exist; the difference comes from the tie rule.
+\end{example}
+
+\begin{proposition}[the certified set]\label{prop:topology}
+Let $R=\{(v,b)\in\Omegao: D\ne\emptyset,\ \text{(A) or (B)}\}$.
+\begin{enumerate}[label=(\alph*)]
+\item $R$ contains a non-empty open set: each point in \cref{tab:witness} has a neighbourhood contained in $R$.
+\item $R$ is not necessarily open. For $n=5$, $v=(48/193,48/193,48/193,49/386,49/386)$ and $b=1/3$, the point lies in $R$ but every neighbourhood contains points of $\Omegao$ with $b<1/3$ outside $R$.
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[t]
+\centering
+\caption{Rational witness points for \cref{prop:topology}(a). All are fully capped; values are exact.}
+\label{tab:witness}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+ & $v$ & $b$ & $\Bs$ & $\sum_i2q_i$ & $\mstar(b)$\\
+\midrule
+F1 & $(1/3,1/3,1/3)$ & $11/20$ & $26/99$ & $14/11$ & 1\\
+F2 & $(9/25,33/100,31/100)$ & $11/20$ & $7254/27725$ & $14/11$ & 1\\
+F3 & $(1/4,1/4,1/4,1/4)$ & $9/25$ & $11/72$ & $28/9$ & 2\\
+F4 & $(3/10,27/100,23/100,1/5)$ & $9/25$ & $138/925$ & $28/9$ & 2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+$R$ can fail to be open only on the hyperplanes $b=1/m$, where $\mstar$ jumps. A second example with the same mechanism is $n=4$, $v=(25/68,25/68,9/68,9/68)$, $b=1/2$. \Cref{fig:simplex} shows, for three budgets and $n=3$, how $R$ sits inside $\Omega$ for heterogeneous values.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_simplex.png}
+\caption{Value vectors on the simplex for $n=3$ and $b=11/20$, $3/5$ and $4/5$. Each interior grid point ($1/150$ spacing) is classified by evaluating the exact conditions in floating point, so the figure is illustrative. Orange: certified by \cref{thm:nonexist} (no exact equilibrium). Yellow: in $\Omegao$ with $D\neq\emptyset$ and not certified (open). Blue: $D=\emptyset$ (equilibrium known). Grey: outside $\Omega$. White is unclassified: the strip along the edges of the simplex where some $v_i=0$, gaps between grid cells, and grid points within $10^{-9}$ of a boundary of $\Omegao$ (none occur in these panels). F1 and F2 are witness points from \cref{tab:witness}.}
+\label{fig:simplex}
+\end{figure}
+
+\section{Domain and concentration}\label{sec:concentration}
+
+\begin{proposition}[domain]\label{prop:domain}
+(a) If $nb>1$, $\lambda(v,b)$ exists, is unique and continuous, and $D$ is uniquely determined. (b) For $D\ne\emptyset$, the conditions that the construction of \cref{thm:value} needs ($p_i\le1$, $\kappa\le1$, $c_i\le b$ on $M$, $0<q_i<1$ on $D$, and the joint-mixability conditions) reduce to (C3). (c) This is a reduction of sufficient conditions for the construction, not a characterization of where $V=\lambda b$ holds; outside $\Omega$ (for example $v=(0.9,0.05,0.05)$, $b=0.6$) the construction fails and we make no claim. (d) If $nb<1$, S wins every battlefield with $x_i=1/n$ and $V=0$. (e) The case $nb=1$ is not covered.
+\end{proposition}
+
+\begin{theorem}[concentration lowers $\Bs$]\label{thm:schur}
+Fix $n$ and $b$ with $nb>1$. If $v$ majorizes $w$, then $\Bs(v)\le\Bs(w)$. If both $(v,b)$ and $(w,b)$ lie in $\Omega$, then $V(v)\le V(w)$. For a single transfer of mass $t>0$ from $w_j$ to $w_i\ge w_j$ (so $v_i=w_i+t$, $v_j=w_j-t$ and $v_l=w_l$ otherwise), the inequality $\Bs(v)\le\Bs(w)$ is strict if and only if the receiving battlefield is capped at the old multiplier, $v_i>\lambda(w)b$.
+\end{theorem}
+
+The inequality is not strict in general: for $k=0$, $\Bs=b/2$ for every $v$. A strict example is $\Bs(\mathrm{F2})=7254/27725<26/99=\Bs(\mathrm{F1})$. The argument also gives $\Bs\le b/2$, with equality if and only if $D=\emptyset$. \Cref{thm:schur} differs from the comparative statics in the number of battlefields in \citet{Roberson2006}: there $n$ varies along equal-value vectors, here $n$ is fixed and value vectors are compared by majorization.
+
+\section{Related results, scope and open problems}\label{sec:related}
+
+\begin{itemize}
+\item \citet{Hart2016}. The marginals on each capped battlefield, and the single-battlefield value, are Hart's Theorem~4(iv) with cap $b$. Hart notes that with the atom exactly at the cap the strategy is optimal only in a limiting sense. Our contribution here is the multi-battlefield consequence: the per-realization budget makes the doubled atom requirement infeasible on an open set.
+\item \citet{KovenockRoberson2021}. Their Corollary~2 shows that, when Lotto marginals cannot be implemented, no Blotto equilibrium has those marginals. \Cref{thm:nonexist} is stronger in part of that region: S has no optimal strategy with any marginals, and the value is given in closed form.
+\item \citet{Roberson2006}. For equal values and $1/(n-1)\le b\le2/n$ equilibrium uses a tie rule favouring the strong player; our full-cap value coincides with his weak-player payoff. \Cref{cor:fullcap} shows that with split ties no exact equilibrium exists on open sub-intervals of that range. \citet{RobersonKvasov2012} choose the tie rule to avoid this issue.
+\item \citet{PerchetRigolletLeGouic2024} and \citet{WangWang2016}. The joint distributions in \cref{lem:J} are built with the mean-preserving approximation of the former (also in its conference version, \citealp{PerchetRigolletLeGouic2022}) and the joint-mixability theorem of the latter.
+\item \citet{BichlerGhosh2026}. Their Lemma~5.3 proves that the value exists for all parameters, so existence of the value is not our contribution. \Cref{thm:nonexist} implies that in $R$ their $\varepsilon$-equilibria cannot be replaced by exact equilibria.
+\item \citet{BarelliGovindanWilson2014}. In a majority-rule Blotto game with three battlefields, at the critical resource ratio and with fair-coin ties, the value exists but player~1 has no minimax strategy and no equilibrium exists (Remark~4.5). In their footnote~24, attached to the zero-tie-probability equilibrium of Theorem~4.4, the authors conjecture that the majority game has an equilibrium that remains an equilibrium for every tie-breaking rule, ``at least in the symmetric case where both candidates have equal resources, but possibly also more generally except for a single critical ratio of resources''. This is the closest precedent we know of for value without equilibrium. Our setting differs: the payoff is additive, and non-existence is certified on a set with non-empty interior rather than at a single ratio.
+\item \citet{AspectEwerhart2026}. They study finite approximations of the Sion--Wolfe game, which has no value (lower value $1/3$, upper value $3/7$) and admits an interpretation as a two-battlefield Colonel Blotto game with a head start for one player. In that game the value fails to exist; in ours the value exists and has a closed form, and what fails is the existence of an optimal strategy for one player. Their model is not the standard additive game with asymmetric total budgets.
+\item \citet{Thomas2018} solves the game with heterogeneous values and equal budgets; \citet{Ghosh2015} proves non-existence in simultaneous first-price auctions with a common budget; \citet{Szech2015} shows that an all-pay auction with a common bid cap has equilibria under any tie rule. To our knowledge, and within the access limits noted below, none of these works establishes \cref{thm:nonexist,cor:fullcap,prop:topology} or \cref{thm:schur}.
+\end{itemize}
+
+\paragraph{Scope.} All results assume common values, an additive constant-sum payoff, continuous budgets, two players and split ties.
+
+\paragraph{Open problems.}
+\begin{conjecture}\label{conj:main}
+On $\Omegao$, whenever $D\ne\emptyset$, S has no optimal strategy.
+\end{conjecture}
+\Cref{thm:nonexist} proves this only under (A) or (B); the case $D\neq\emptyset$ with neither condition (for example $k=1$, $\Bs<v_1<2\Bs$, $b<1/2$) is open. Further open problems are the points of $\partial\Omega$ where \cref{thm:nonexist} does not apply ($\kappa=1$), the value outside $\Omega$, and the case $nb=1$. The resulting picture is a partial map: exact equilibria exist for $D=\emptyset$ (known); no exact equilibrium exists on $R$; the rest of $\Omegao$ with $D\ne\emptyset$ is open; outside $\Omega$ even the value formula is open.
+
+\paragraph{Versions consulted.} The published versions of \citet{KovenockRoberson2021}, \citet{Thomas2018}, \citet{Ghosh2015} and \citet{Roberson2006} were not read in full; we read, respectively, the 2015 working paper, a 2011 thesis chapter, the abstract and dissertation front matter, and secondary full-text descriptions plus the erratum \citep{Roberson2010erratum}. \citet{BichlerGhosh2026} was read in its v1; its later version history was not obtained. \citet{PerchetRigolletLeGouic2024} was read in its conference and arXiv versions; the journal version is closed access. The working paper on Blotto games with a head start cited by \citet{AspectEwerhart2026} was not accessible to us.
+
+\section{Exact verification}\label{sec:verify}
+A script re-derives every rational number in \cref{sec:value,sec:nonexist,sec:concentration} in exact rational arithmetic (Python \texttt{fractions.Fraction}) and runs 95 checks: the witnesses F1--F4 and their membership in $\Omegao$; the two forms of (C3); the counting bound $\mstar b<1\le(\mstar+1)b$; the intervals in \cref{tab:intervals} for $n=3,\dots,10$; both examples for \cref{prop:topology}(b); and the comparative-statics examples. All 95 pass. The checks concern finitely many points and interval endpoints; they guard against arithmetic slips and are not a computer proof over the parameter space. The script and the code for the figures are available at \url{https://github.com/Guuuu233/blotto-value-without-equilibrium}.
+
+\section*{Use of AI systems}
+This paper was written with substantial assistance from two AI systems. Claude (Anthropic) identified the research question in a literature search, generalized and wrote out the proofs (among them the counting argument behind \cref{thm:nonexist}, \cref{cor:fullcap}, the inward approximation in \cref{lem:J}, the boundary arguments, the constant $r_0$ in \cref{lem:K}, the $n=4$ example and the spending-function form of \cref{thm:schur}), wrote the verification script and the figures, checked the prior literature and drafted the text. ChatGPT (GPT-6.2, OpenAI) contributed core mathematical ideas: the mean-preserving approximation and the per-realization budget compensation, the non-existence example $n=3$, $b=11/20$, the use of majorization for comparative statics, the uniform-perturbation route to \cref{lem:K}, and the example $n=5$, $b=1/3$ in \cref{prop:topology}(b); it also reviewed two complete drafts. The author initiated and directed the project, decided at each stage whether to proceed, has read the paper and takes responsibility for its content. The paper has not been externally peer reviewed.
+
+\begin{thebibliography}{99}
+\bibitem[Aspect and Ewerhart(2026)]{AspectEwerhart2026}
+Aspect, L., Ewerhart, C. (2026). Finite approximations of the Sion--Wolfe game. \emph{Mathematics of Operations Research}, Articles in Advance (published online 22 June 2026). doi:10.1287/moor.2022.0254.
+\bibitem[Barelli et~al.(2014)]{BarelliGovindanWilson2014}
+Barelli, P., Govindan, S., Wilson, R. (2014). Competition for a majority. \emph{Econometrica} 82(1), 271--314. doi:10.3982/ECTA11008.
+\bibitem[Bichler and Ghosh(2026)]{BichlerGhosh2026}
+Bichler, M., Ghosh, A. (2026). Efficient equilibrium computation in Colonel Blotto games. arXiv:2611.05221 (v1, 3 November 2026).
+\bibitem[Borel(1921)]{Borel1921}
+Borel, \'E. (1921). La th\'eorie du jeu et les \'equations int\'egrales \`a noyau sym\'etrique. \emph{Comptes Rendus de l'Acad\'emie des Sciences} 173.
+\bibitem[Ghosh(2015)]{Ghosh2015}
+Ghosh, G.~P. (2015). Non-existence of equilibria in simultaneous auctions with a common budget-constraint. \emph{International Journal of Game Theory} 44(2), 253--274. doi:10.1007/s00182-014-0428-8.
+\bibitem[Gross and Wagner(1950)]{GrossWagner1950}
+Gross, O., Wagner, R. (1950). A continuous Colonel Blotto game. RAND research memorandum.
+\bibitem[Hart(2016)]{Hart2016}
+Hart, S. (2016). Allocation games with caps: from Captain Lotto to all-pay auctions. \emph{International Journal of Game Theory} 45(1--2), 37--61. doi:10.1007/s00182-015-0485-7.
+\bibitem[Kovenock and Roberson(2021)]{KovenockRoberson2021}
+Kovenock, D., Roberson, B. (2021). Generalizations of the General Lotto and Colonel Blotto games. \emph{Economic Theory} 71(3), 997--1032. doi:10.1007/s00199-020-01272-2.
+\bibitem[Perchet et~al.(2022)]{PerchetRigolletLeGouic2022}
+Perchet, V., Rigollet, P., Le~Gouic, T. (2022). An algorithmic solution to the Blotto game using multi-marginal couplings. In \emph{Proceedings of the 23rd ACM Conference on Economics and Computation}. doi:10.1145/3490486.3538240.
+\bibitem[Perchet et~al.(2024)]{PerchetRigolletLeGouic2024}
+Perchet, V., Rigollet, P., Le~Gouic, T. (2024). An algorithmic solution to the Blotto game using multimarginal couplings. \emph{Operations Research} 72(5), 2061--2075. doi:10.1287/opre.2023.0049.
+\bibitem[Roberson(2006)]{Roberson2006}
+Roberson, B. (2006). The Colonel Blotto game. \emph{Economic Theory} 29(1), 1--24. doi:10.1007/s00199-005-0071-5.
+\bibitem[Roberson(2010)]{Roberson2010erratum}
+Roberson, B. (2010). Erratum to: The Colonel Blotto game. \emph{Economic Theory}. (Volume, pages and DOI not confirmed.)
+\bibitem[Roberson and Kvasov(2012)]{RobersonKvasov2012}
+Roberson, B., Kvasov, D. (2012). The non-constant-sum Colonel Blotto game. \emph{Economic Theory} 51(2), 397--433. doi:10.1007/s00199-011-0673-z.
+\bibitem[Szech(2015)]{Szech2015}
+Szech, N. (2015). Tie-breaks and bid-caps in all-pay auctions. \emph{Games and Economic Behavior} 92, 138--149. doi:10.1016/j.geb.2015.05.008.
+\bibitem[Thomas(2018)]{Thomas2018}
+Thomas, C.~D. (2018). N-dimensional Blotto game with heterogeneous battlefield values. \emph{Economic Theory} 65(3), 509--544. doi:10.1007/s00199-016-1030-z.
+\bibitem[Wang and Wang(2016)]{WangWang2016}
+Wang, B., Wang, R. (2016). Joint mixability. \emph{Mathematics of Operations Research} 41(3), 808--826. doi:10.1287/moor.2015.0755.
+\end{thebibliography}
+
+\appendix
+\section{Proofs}\label{app:proofs}
+
+\subsection{The spending function}
+
+\begin{lemma}\label{lem:F}
+For fixed $v>0$, $s(v,\cdot)$ is continuous and strictly decreasing on $(0,\infty)$. Hence $F$ is continuous and strictly decreasing, $F(0+)=nb$, $F(+\infty)=0$, and $F(\lambda)=1$ has a unique root if and only if $nb>1$. The root $\lambda(v,b)$ is continuous on $\{nb>1\}$.
+\end{lemma}
+\begin{proof}
+On $\{\lambda<v/b\}$, $s=b-\lambda b^2/(2v)$ is strictly decreasing; on $\{\lambda\ge v/b\}$, $s=v/(2\lambda)$ is strictly decreasing; both equal $b/2$ at $\lambda=v/b$. As $\lambda\to0$ every battlefield is in the first branch and $s\to b$; as $\lambda\to\infty$, $s=v/(2\lambda)\to0$. If $nb\le1$ then $F(\lambda)<nb\le1$ for all $\lambda$. Since $F$ is jointly continuous in $(v,b,\lambda)$ and strictly decreasing in $\lambda$, the root is continuous.
+\end{proof}
+
+\begin{lemma}[concavity in $v$]\label{lem:concave}
+For fixed $\lambda$, $s(\cdot,\lambda)$ is $C^1$ and concave on $(0,\infty)$: affine with slope $1/(2\lambda)$ on $(0,\lambda b]$ and strictly concave on $[\lambda b,\infty)$, with derivative $\lambda b^2/(2v^2)$. Consequently $s(v,\lambda)\le v/(2\lambda)$, with equality if and only if $v\le\lambda b$.
+\end{lemma}
+\begin{proof}
+The derivative $\lambda b^2/(2v^2)$ equals $1/(2\lambda)$ at $v=\lambda b$ and is strictly decreasing for $v>\lambda b$.
+\end{proof}
+
+\begin{lemma}[the marginals spend $F$]\label{lem:means}
+S's candidate marginals have means $s(v_i,\lambda)$, which sum to $F(\lambda)=1$. W's candidate marginals have means summing to $b$.
+\end{lemma}
+\begin{proof}
+On $D$, $(1-q_i)b/2+q_ib=b-\lambda b^2/(2v_i)$; on $M$, $c_i/2=v_i/(2\lambda)$. For W,
+\[
+\sum_{i\in D}\frac{\kappa\Bs b}{2v_i}+\sum_{i\in M}\frac{\kappa c_i}{2}=\kappa\Big(\frac{\lambda b^2H_D}{2}+\frac{1-V_D}{2\lambda}\Big)=\kappa\Big(\sum_ic_i-1\Big)=b,
+\]
+using $(1-V_D)/\lambda=2-2kb+\lambda b^2H_D$ (from $F=1$), so that $\sum_ic_i-1=1-kb+\lambda b^2H_D=\lambda b^2H_D/2+(1-V_D)/(2\lambda)$.
+\end{proof}
+
+\begin{lemma}[the two slopes on the continuous parts]\label{lem:slopes}
+(i) Against S's candidate marginals, W's payoff on battlefield $i$ from an allocation $y_i\in(0,c_i)$, where S's marginal has no atom, is $v_iP(X_i<y_i)$; it is linear in $y_i$ with slope $\Bs/b$ on every battlefield: on $D$, $v_i(1-q_i)/b=\Bs/b$; on $M$, $v_i/c_i=\lambda=\Bs/b$. (ii) Against W's candidate marginals, W's payoff on battlefield $i$ when S allocates $x_i\in(0,c_i]$ is $v_ip_i(1-x_i/c_i)$; it decreases in $x_i$ at the rate $\rho:=v_ip_i/c_i=\kappa\Bs/b$ on every battlefield.
+
+These coefficients are slopes on the continuous (atomless) part of the marginals, equivalently the coefficients of linear payoff bounds. They are not the full payoff, which also contains the endpoint atoms ($q_i\delta_b$ for S on $D$, $(1-p_i)\delta_0$ for W) and the split-tie terms at those atoms; the proofs of \cref{lem:L1,lem:K} treat those terms separately.
+\end{lemma}
+\begin{proof}
+Direct substitution of \cref{def:quantities}: on $(0,c_i)$, S's marginal has density $(1-q_i)/b$ on $D$ and $1/c_i$ on $M$, and on $(0,c_i]$ W's marginal has density $p_i/c_i$.
+\end{proof}
+
+\subsection{Domain}
+
+\begin{proposition}\label{prop:domainA}
+Let $nb>1$ and $k\ge1$. Then (i) $c_i\le b$ for $i\in M$; (ii) $0<q_i<1$ for $i\in D$; (iii) $\sum_ic_i-1=1-kb+\lambda b^2H_D$, so $\kappa\le1$ if and only if (C3) holds, if and only if $\lambda b^2H_D\ge(k+1)b-1$; (iv) under (C3), $\kappa>0$ and $p_i\le\kappa\le1$ on $D$.
+\end{proposition}
+\begin{proof}
+(i) $c_i=v_i/\lambda\le b$ since $v_i\le\lambda b$. (ii) $\Bs>0$ and $v_i>\Bs$. (iii) By \cref{lem:means}, $\sum_ic_i=kb+(1-V_D)/\lambda$; $\kappa\le1$ if and only if $\sum_ic_i-b\ge1$, which is (C3); substituting the identity gives the third form. (iv) Under (C3), $\sum_ic_i-1\ge b>0$, and $p_i=\kappa\Bs/v_i\le\kappa$ since $v_i>\Bs$.
+\end{proof}
+This proves \cref{prop:domain}(a),(b). For (d), $y_i\le b<1/n=x_i$ on every battlefield. Parts (c) and (e) are statements of scope.
+
+\subsection{Proof of \texorpdfstring{\cref{thm:value}}{Theorem 1}}\label{app:value}
+
+\begin{lemma}[joint distributions on all of $\Omega$]\label{lem:J}
+Let $(v,b)\in\Omega$. (a) There is a joint distribution of $X$ with S's candidate marginals and $\sum_iX_i=1$ almost surely. (b) There is a joint distribution $W^*$ of $Y$ with W's candidate marginals and $\sum_iY_i=b$ almost surely.
+\end{lemma}
+\begin{proof}
+We use \citet[Theorem~3.2]{WangWang2016}: distributions with monotone densities in the same direction on bounded intervals of lengths $L_1,\dots,L_n$ are jointly mixable (admit a coupling with constant sum) if and only if the mean condition holds, which for supports $[0,L_i]$ reads $\max_iL_i\le\sum_i\mathrm{mean}_i\le\sum_iL_i-\max_iL_i$. Increasing densities reduce to decreasing ones by the reflection $x\mapsto L_i-x$.
+
+(a) Replace the atom $q_i\delta_b$ by $q_iU[b-\varepsilon,b]$ (inward approximation). The approximating densities on $D$ are increasing on $[0,b]$; the uniform densities on $M$ are constant. Supports have lengths $L_i=c_i$, so $\max L=b$ if $k\ge1$ and $\sum L-\max L=(k-1)b+\sum_Mc_i\ge1$ by (C3). The sum of means is $1-\varepsilon\sum_Dq_i/2\in[b,1)$ for small $\varepsilon$, so the mean condition holds and there are couplings $\pi_\varepsilon$ with $\sum_iX_i=1-\varepsilon\sum_Dq_i/2$. If $k=0$, no approximation is needed: $L_i=2v_i$, $\max L\le b<1$ and $\sum L-\max L=2-2\max_iv_i\ge2-b>1$. The $\pi_\varepsilon$ live on a compact set; take a weakly convergent subsequence with limit $\pi$. Its marginals are the candidate marginals. For each $\delta>0$, $\pi_\varepsilon(|\sum_ix_i-1|\le\delta)=1$ eventually and the set is closed, so $\pi(|\sum_ix_i-1|\le\delta)=1$; hence $\sum_iX_i=1$ $\pi$-almost surely.
+
+(b) Approximate $(1-p_i)\delta_0+p_iU[0,c_i]$ by $(1-p_i)U[0,\varepsilon]+p_iU[0,c_i]$, which has a decreasing density on $[0,c_i]$. The lengths are $c_i$ and the sum of means is $b+O(\varepsilon)$. If $k\ge1$, $\max L=b$ and $\sum L-\max L\ge1>b+O(\varepsilon)$ by (C3); if $k=0$, $\max L=2\max_iv_i\le b$ and $\sum L-\max L\ge2-b>b$. Take weak limits as in (a).
+\end{proof}
+
+\begin{lemma}[lower bound for W]\label{lem:L1}
+Let $(v,b)\in\Omega$ and let $X$ be any mixed strategy of S. Then $\pi_W(W^*,X)\ge\Bs$. If $\pi_W(W^*,X)\le\Bs$, then almost surely: (i) $X_i\le c_i$ for every $i$; (ii) $\sum_iX_i=1$; (iii) $P(X_i=0)=0$ for every $i$ with $p_i<1$.
+\end{lemma}
+\begin{proof}
+On battlefield $i$, against $x_i\ge0$, W wins with probability $p_i(1-x_i/c_i)^+$ and, if $x_i=0$, ties with probability $1-p_i$. By \cref{lem:slopes}(ii) for $x_i>0$, together with the split tie against W's atom at $0$ when $x_i=0$, W's expected payoff on $i$ is $\rho(c_i-x_i)^++\tfrac12v_i(1-p_i)\1\{x_i=0\}$. Summing and taking expectations,
+\begin{align*}
+\pi_W(W^*,X)&=\sum_i\tfrac12v_i(1-p_i)P(X_i=0)+\rho\sum_iE(c_i-X_i)^+\\
+&\ge\rho\Big(\sum_ic_i-\sum_iE\min(X_i,c_i)\Big)\ge\rho\Big(\sum_ic_i-1\Big)=\Bs.
+\end{align*}
+Equality throughout requires $(c_i-X_i)^+=c_i-X_i$, $\sum_iE\min(X_i,c_i)=\sum_iEX_i=1$ with $\sum_iX_i\le1$, and the atom terms to vanish.
+\end{proof}
+
+\begin{lemma}[uniform small perturbation]\label{lem:K}
+Let $(v,b)\in\Omega$. For every $\varepsilon>0$ there is a strategy $X'$ of S with $\pi_W(y,X')\le\Bs+\varepsilon$ for every $y\in\cY$.
+\end{lemma}
+\begin{proof}
+(i) Let $X$ be as in \cref{lem:J}(a). (ii) For $t\ge0$ let $G_i(t)=P(X_i\le t,\ X_i\ne b)$. On $D$, $G_i(t)\le(1-q_i)t/b$; on $M$, $G_i(t)\le t/c_i$. By \cref{lem:slopes}(i),
+\begin{equation}\label{eq:star}
+v_iG_i(t)\le\frac{\Bs}{b}\,t\qquad\text{for all }i,\ t\ge0.
+\end{equation}
+(iii) Let $A=\{i:X_i=b\}$, $N=|A|$ and $\Delta=1-Nb=\sum_{i\notin A}X_i\ge0$. $\Delta$ takes values in the finite set $\{1-mb:0\le m\le n,\ mb\le1\}$. Let $r_0=\min\{1-mb:0\le m\le n,\ 1-mb>0\}>0$. On $\{\Delta>0\}$, $\Delta\ge r_0$.
+(iv) $P(\Delta=0)=0$: if $\Delta=0$ then $Nb=1$ and $X_i=0$ for $i\notin A$; $N=n$ would give $nb=1$, so the complement of $A$ is non-empty, and S's marginals have no atom at $0$.
+(v) Fix $0<\eta<r_0/n$ and set $\bar\theta=n\eta/r_0<1$. On $\{\Delta>0\}$ define $X'_i=b+\eta$ for $i\in A$ and $X'_i=(1-\theta)X_i$ for $i\notin A$, with $\theta=N\eta/\Delta\in[0,\bar\theta]$; let $X'=X$ on the null event $\{\Delta=0\}$. Then $X'\ge0$, $\sum_iX'_i=1$, and $X'$ is a measurable function of $X$.
+(vi) Fix $y\in\cY$, so $y_i\le b$. Counting ties as wins for W only increases W's payoff, so $\pi_W(y,X')\le\sum_iv_iP(X'_i\le y_i)$. On $\{\Delta>0\}$: if $i\in A$, $X'_i=b+\eta>y_i$; if $i\notin A$, $X_i\ne b$ and $\{(1-\theta)X_i\le y_i\}\subseteq\{X_i\le y_i/(1-\bar\theta)\}$. By \eqref{eq:star},
+\[
+\pi_W(y,X')\le\frac{\Bs}{b}\sum_i\frac{y_i}{1-\bar\theta}\le\frac{\Bs}{1-n\eta/r_0}.
+\]
+The bound is uniform in $y$. Choose $\eta$ with $\Bs/(1-n\eta/r_0)\le\Bs+\varepsilon$.
+\end{proof}
+The proof does not require (C3) or the other construction conditions to hold strictly, so it covers $q_i=0$, $\kappa=1$, binding (C3) and integer $1/b$. If $k=0$, $A$ is almost surely empty and $X'=X$.
+
+\begin{proof}[Proof of \cref{thm:value}]
+By \cref{lem:J}(b) $W^*$ is a strategy of W, and by \cref{lem:L1} it guarantees $\Bs$. By \cref{lem:K}, $\inf_S\sup_W\pi_W\le\Bs+\varepsilon$ for every $\varepsilon>0$. Since $\sup\inf\le\inf\sup$, the value exists and equals $\Bs$, and $W^*$ is optimal.
+\end{proof}
+
+\subsection{Proofs of \texorpdfstring{\cref{thm:nonexist}}{Theorem 2} and \texorpdfstring{\cref{cor:fullcap}}{Corollary 3}}
+
+\begin{proof}[Proof of \cref{thm:nonexist}]
+By \cref{thm:value}, $V=\Bs$ and $W^*$ is optimal. Suppose S has an optimal strategy $X$. Then $\pi_W(W^*,X)\le\Bs$ and the equality conditions of \cref{lem:L1} hold.
+
+\emph{Step 1.} In $\Omegao$, $p_i<1$ for all $i$, so W's marginal has a positive atom at $0$ on every battlefield. Hence $X_i\le c_i$, $\sum_iX_i=1$ and $P(X_i=0)=0$ for all $i$, almost surely.
+
+\emph{Step 2.} Fix $j\in D$ and the pure strategy $y=b\,e_j$. Since $X_j\le b$, W's winning probability on $j$ is $1-\tfrac12a_j$ with $a_j:=P(X_j=b)$; on $i\ne j$, W's payoff is $\tfrac12v_iP(X_i=0)=0$. Optimality of $X$ requires $v_j(1-\tfrac12a_j)\le\Bs$, that is, $a_j\ge2q_j$.
+
+\emph{Step 3.} Let $N=\#\{j\in D:X_j=b\}$. In $\Omegao$, $v_i<\Bs$ on $M$, so $c_i<b$ and $X_i<b$ there. If $N=n$ then $\sum_iX_i=nb>1$, which is impossible; so some battlefield outside the $N$ battlefields at $b$ has $X_i>0$, and $Nb<1$. Hence $N\le\mstar(b)$ almost surely, $\sum_{j\in D}a_j=E[N]\le\mstar(b)$, and $a_j\le1$.
+
+\emph{Step 4.} The vector $(a_j)_{j\in D}$ satisfies $2q_j\le a_j\le1$ and $\sum_ja_j\le\mstar(b)$. This requires $\max_j2q_j\le1$ and $\sum_j2q_j\le\mstar(b)$, contradicting (A) or (B).
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:fullcap}]
+With $D=\{1,\dots,n\}$, $V_D=1$ and the quadratic has no constant term; after dividing by the non-zero factor $\lambda$ it is linear, so $\lambda=2(nb-1)/(b^2H)$ and $\Bs=2(nb-1)/(bH)$. Then $\sum_ic_i-1=nb-1$, $\kappa=b/(nb-1)$, $p_i=\kappa\Bs/v_i=2/(Hv_i)$, and $\sum_i2q_i=2(n-\Bs H)=2(2/b-n)$. In this slice (C3) holding strictly and $\kappa<1$ are both equivalent to $b>1/(n-1)$, and $v_i>\Bs$ implies $p_i<1$. Apply \cref{thm:nonexist}(B). On $b\in[1/(m+1),1/m)$, $\mstar=m$ and $2(2/b-n)>m$ if and only if $b<4/(2n+m)$. For equal values, $v_i>\Bs$ if and only if $b<2/n$. The intervals in \cref{tab:intervals} follow and are checked in exact arithmetic (\cref{sec:verify}).
+\end{proof}
+
+\subsection{Proofs of \texorpdfstring{\cref{prop:topology}}{Proposition 4} and \texorpdfstring{\cref{thm:schur}}{Theorem 6}}
+
+\begin{proof}[Proof of \cref{prop:topology}]
+(a) At F1--F4, $D=\{1,\dots,n\}$ with $\min_i(v_i-\Bs)>0$, (C3) strict, $p_i<1$, (B) strict, and $1/b\notin\mathbb Z$. By \cref{lem:F}, $\lambda$ is continuous, so $\Bs$, $q_i$, $p_i$, $\kappa$ and the left side of (C3) are continuous nearby; $D$ is locally constant and $\mstar(b)$ is locally constant where $1/b\notin\mathbb Z$. Finitely many strict inequalities persist on a neighbourhood.
+
+(b) At $n=5$, $v=(48/193,48/193,48/193,49/386,49/386)$, $b=1/3$: $\Bs=28/193$; $D=\{1,2,3\}$ with $v_i-\Bs=20/193$; $M=\{4,5\}$ with $\Bs-v_i=7/386$; the (C3) margin is $1/4$; $\kappa=4/7$; $p_i=1/3$ on $D$. So the point is in $\Omegao$. Here $q_i=5/12$, so (A) fails, and $\sum2q_i=5/2>2=\mstar(1/3)$, so (B) holds and the point is in $R$. For $b\in(1/4,1/3)$, $\mstar(b)=3$. By continuity of $\lambda$, as $b\uparrow1/3$ the strict inequalities defining $\Omegao$ persist, $\max q_i\to5/12<1/2$ and $\sum2q_i\to5/2<3$, so there are points of $\Omegao$ arbitrarily close that are not in $R$. The $n=4$ example is analogous.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:schur}]
+By \cref{lem:concave}, $u\mapsto F(u;\lambda)=\sum_is(u_i,\lambda)$ is Schur-concave. If $v$ majorizes $w$, then $F(v;\lambda)\le F(w;\lambda)$ for all $\lambda$. At $\lambda_w=\lambda(w,b)$, $F(v;\lambda_w)\le1=F(v;\lambda_v)$; since $F(v;\cdot)$ is strictly decreasing, $\lambda_v\le\lambda_w$ and $\Bs(v)\le\Bs(w)$. If both points lie in $\Omega$, \cref{thm:value} identifies $\Bs$ with the value. For a single transfer, $s(v_i)+s(v_j)<s(w_i)+s(w_j)$ at $\lambda_w$ if and only if $s(\cdot,\lambda_w)$ is not affine on $[v_j,v_i]$, that is, if and only if $v_i>\lambda_wb$; then $\lambda_v<\lambda_w$, and otherwise $\lambda_v=\lambda_w$. Finally, by \cref{lem:concave}, $1=F(\lambda)\le\sum_iv_i/(2\lambda)=1/(2\lambda)$, so $\Bs\le b/2$, with equality if and only if $D=\emptyset$.
+\end{proof}
+
+\end{document}

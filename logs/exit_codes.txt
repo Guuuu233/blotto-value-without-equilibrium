@@ -1,0 +1,7 @@
+verify_exit=0
+figures_exit=0
+fig2_endpoints_same=0
+fig3_counts_same=0
+verify_output_same=0
+figure_copy_exit=0
+latex_exit=0

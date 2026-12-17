@@ -1,0 +1,6 @@
+Software versions used for the stored outputs and the reference rerun
+
+Verification (code/verify_exact.py):  CPython 3.13.18, standard library only
+Figures (code/make_figures.py):       CPython 3.13.18, NumPy 2.5.3, Matplotlib 3.11.2 (Agg backend)
+Paper (paper/main.tex):               pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian), latexmk 4.83
+Platform of the reference rerun:      Linux 6.18 x86_64

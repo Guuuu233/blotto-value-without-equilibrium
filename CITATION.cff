@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Value Without Equilibrium in the Continuous Colonel Blotto Game with Split Ties"
+type: software
+version: 1.0.0
+date-released: 2026-12-17
+authors:
+  - name: "Dawei Liu"
+    affiliation: "Shanxi Normal University"
+repository-code: "https://github.com/Guuuu233/blotto-value-without-equilibrium"
+license: MIT
+keywords:
+  - Colonel Blotto game
+  - General Lotto game
+  - non-existence of equilibrium
+  - tie-breaking
+  - majorization
+abstract: >-
+  In the continuous Colonel Blotto game with common battlefield values, an additive payoff, asymmetric
+  budgets and split ties, the value has a closed form on an explicit parameter set, where the weaker
+  player has an exact optimal strategy. Two counting conditions on the capped battlefields imply that
+  the stronger player has no optimal strategy, so that the game has a value but no exact Nash
+  equilibrium; the parameters satisfying them contain a non-empty open set. Produced with substantial
+  participation of AI systems (see AI_DISCLOSURE.md); not peer reviewed.
+preferred-citation:
+  type: article
+  title: "Value Without Equilibrium in the Continuous Colonel Blotto Game with Split Ties"
+  authors:
+    - name: "Dawei Liu"
+  year: 2026
+  url: "https://github.com/Guuuu233/blotto-value-without-equilibrium"
