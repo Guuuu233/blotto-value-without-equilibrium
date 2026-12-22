@@ -1,22 +1,24 @@
 # Value Without Equilibrium in the Continuous Colonel Blotto Game with Split Ties
 
-Dawei Liu, Shanxi Normal University. Version 1.0.0, December 2026.
+Dawei Liu, Shanxi Normal University. Version 2.0.0, December 2026.
 
-This repository contains the paper, its LaTeX source and figures, and the code that checks the
-paper's exact computations and draws its figures.
+This directory contains the paper, its LaTeX source and figures, and the code that checks the paper's
+exact computations and draws its figures.
 
 ## Summary
 
 In the continuous Colonel Blotto game with common battlefield values, an additive payoff, budgets
-1 and b < 1 and equally split ties, the paper obtains the value in closed form on an explicit
-parameter set and shows that the weaker player has an exact optimal strategy there. It then gives two
-counting conditions on the capped battlefields under which the stronger player has no optimal
-strategy, so that the game has a value but no exact Nash equilibrium; the parameters satisfying them
-contain a non-empty open set. A final result shows that concentrating the battlefield values lowers
-the weaker player's value.
+1 and b < 1 and equally split ties, the paper gives the value in closed form on an explicit parameter
+set Ω and shows that an exact Nash equilibrium exists there if and only if no battlefield is worth more
+than b/2. Elsewhere on Ω the weaker player has an optimal strategy and the stronger player has none.
+At the critical budget b = 1/n, and somewhat above it, the game is solved with finite-support
+strategies; this extends Roberson's (2006) solution for equal values to unequal values and split ties. For
+equal values existence is then settled for every budget.
 
-The paper was written with substantial help from AI systems (Claude and ChatGPT) and has not been
-peer reviewed; [AI_DISCLOSURE.md](AI_DISCLOSURE.md) describes who did what.
+Version 1.0.0 proved non-existence only under two counting conditions. `CHANGELOG.md` lists the changes.
+
+The paper was written with substantial help from AI systems (Claude, Gemini and ChatGPT) and has not
+been peer reviewed; [AI_DISCLOSURE.md](AI_DISCLOSURE.md) describes who did what.
 
 ## Contents
 
@@ -24,9 +26,11 @@ peer reviewed; [AI_DISCLOSURE.md](AI_DISCLOSURE.md) describes who did what.
 |---|---|
 | `paper/main.pdf`, `paper/main.tex` | The paper and its source |
 | `paper/figures/` | Figures 1–3 |
-| `code/verify_exact.py` | Re-derives every rational number in Sections 3–5 in exact arithmetic (95 checks; standard library only) |
-| `code/make_figures.py` | Draws the figures and writes the data behind Figures 2 and 3 (NumPy, Matplotlib) |
-| `output/` | Stored output of both programs |
+| `code/regions.py` | Exact classification of parameter points; used by the next two files |
+| `code/verify_exact.py` | Checks for version 2.0.0 (154 checks; standard library only) |
+| `code/make_figures.py` | Draws the figures and writes the data behind Figures 2 and 3 (Matplotlib) |
+| `code/verify_v1_checks.py` | The verification script of version 1.0.0, unchanged (95 checks) |
+| `output/` | Stored output of the programs |
 | `run_all.sh` | Reruns everything in a scratch copy and rebuilds the paper |
 | `logs/` | Output of the reference rerun |
 | `REPRODUCIBILITY.md`, `VERSIONS.txt` | How to rerun, and the software versions used |
@@ -34,8 +38,9 @@ peer reviewed; [AI_DISCLOSURE.md](AI_DISCLOSURE.md) describes who did what.
 ## Quick check
 
 ```sh
-python3 code/verify_exact.py        # prints 95 PASS lines and ALL PASS
-sh run_all.sh /tmp/blotto-rerun     # full rerun in a new directory; see REPRODUCIBILITY.md
+python3 -I code/verify_exact.py     # 154 PASS lines and ALL PASS
+python3 -I code/verify_v1_checks.py # 95 PASS lines and ALL PASS
+sh run_all.sh /tmp/blotto-rerun     # full rerun in a new directory
 ```
 
 ## Licence

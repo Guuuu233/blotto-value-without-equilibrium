@@ -1,4 +1,6 @@
-Illustrative grid, n=3, N=150, interior grid points (float classification)
-b=11/20: nonex=2680, out=8346
-b=3/5: nonex=1689, out=8271, undec=1066
-b=4/5: exist=496, out=8193, undec=2337
+n=3, exact classification of grid points
+plane: (v_1, b) at cell centres (2i+1)/480; simplex panels: interior points with denominator 120
+plane: lotto=4840, low=8448, none=8545, open=16567, zero=19200
+9/20: low=1708, open=5313
+11/20: none=1720, open=5301
+4/5: lotto=325, none=1440, open=5256

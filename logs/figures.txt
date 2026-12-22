@@ -1,1 +1,1 @@
-figures written {'11/20': {'out': 8346, 'nonex': 2680}, '3/5': {'out': 8271, 'nonex': 1689, 'undec': 1066}, '4/5': {'out': 8193, 'undec': 2337, 'exist': 496}}
+figures written {'plane': {'zero': 19200, 'low': 8448, 'open': 16567, 'none': 8545, 'lotto': 4840}, '9/20': {'low': 1708, 'open': 5313}, '11/20': {'open': 5301, 'none': 1720}, '4/5': {'open': 5256, 'none': 1440, 'lotto': 325}}

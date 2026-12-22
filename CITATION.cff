@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 title: "Value Without Equilibrium in the Continuous Colonel Blotto Game with Split Ties"
 type: software
-version: 1.0.0
-date-released: 2026-12-17
+version: 2.0.0
+date-released: 2026-12-22
 authors:
   - name: "Dawei Liu"
     affiliation: "Shanxi Normal University"
@@ -17,11 +17,11 @@ keywords:
   - majorization
 abstract: >-
   In the continuous Colonel Blotto game with common battlefield values, an additive payoff, asymmetric
-  budgets and split ties, the value has a closed form on an explicit parameter set, where the weaker
-  player has an exact optimal strategy. Two counting conditions on the capped battlefields imply that
-  the stronger player has no optimal strategy, so that the game has a value but no exact Nash
-  equilibrium; the parameters satisfying them contain a non-empty open set. Produced with substantial
-  participation of AI systems (see AI_DISCLOSURE.md); not peer reviewed.
+  budgets and split ties, the value has a closed form on an explicit parameter set, and an exact Nash
+  equilibrium exists there if and only if no battlefield is worth more than half the weaker budget. At the
+  critical budget 1/n the game has value 1/(sum of 1/v_i) and finite-support optimal strategies; the
+  low-budget results extend Roberson's (2006) solution for equal values to unequal values and split ties.
+  Produced with substantial participation of AI systems (see AI_DISCLOSURE.md); not peer reviewed.
 preferred-citation:
   type: article
   title: "Value Without Equilibrium in the Continuous Colonel Blotto Game with Split Ties"

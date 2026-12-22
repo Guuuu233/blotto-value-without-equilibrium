@@ -1,118 +1,171 @@
-== 1. Four exact rational witnesses F1-F4 (Theorem 2 and Proposition 4(a)) ==
-PASS  F1: values sum to 1
-PASS  F1: unique self-consistent rational root
-PASS  F1: spending equation F(lam)=1 exactly
-PASS  F1: B* = 26/99
-PASS  F1: sum 2q = 14/11, m* = 1
-PASS  F1: in Omega_o (C3=1/10, kappa=11/13, max p=2/3, D-margin=7/99)
-PASS  F1: condition (B) holds strictly, so the point is in R
-PASS  F1: 1/b = 20/11 not an integer (m* locally constant; neighbourhood argument applies)
-PASS  F1: full-cap identity sum 2q = 2(2/b - n)
-PASS  F1: full-cap B* = 2(nb-1)/(b H)
-PASS  F2: values sum to 1
-PASS  F2: unique self-consistent rational root
-PASS  F2: spending equation F(lam)=1 exactly
-PASS  F2: B* = 7254/27725
-PASS  F2: sum 2q = 14/11, m* = 1
-PASS  F2: in Omega_o (C3=1/10, kappa=11/13, max p=792/1109, D-margin=5363/110900)
-PASS  F2: condition (B) holds strictly, so the point is in R
-PASS  F2: 1/b = 20/11 not an integer (m* locally constant; neighbourhood argument applies)
-PASS  F2: full-cap identity sum 2q = 2(2/b - n)
-PASS  F2: full-cap B* = 2(nb-1)/(b H)
-PASS  F3: values sum to 1
-PASS  F3: unique self-consistent rational root
-PASS  F3: spending equation F(lam)=1 exactly
-PASS  F3: B* = 11/72
-PASS  F3: sum 2q = 28/9, m* = 2
-PASS  F3: in Omega_o (C3=2/25, kappa=9/11, max p=1/2, D-margin=7/72)
-PASS  F3: condition (B) holds strictly, so the point is in R
-PASS  F3: 1/b = 25/9 not an integer (m* locally constant; neighbourhood argument applies)
-PASS  F3: full-cap identity sum 2q = 2(2/b - n)
-PASS  F3: full-cap B* = 2(nb-1)/(b H)
-PASS  F4: values sum to 1
-PASS  F4: unique self-consistent rational root
-PASS  F4: spending equation F(lam)=1 exactly
-PASS  F4: B* = 138/925
-PASS  F4: sum 2q = 28/9, m* = 2
-PASS  F4: in Omega_o (C3=2/25, kappa=9/11, max p=1242/2035, D-margin=47/925)
-PASS  F4: condition (B) holds strictly, so the point is in R
-PASS  F4: 1/b = 25/9 not an integer (m* locally constant; neighbourhood argument applies)
-PASS  F4: full-cap identity sum 2q = 2(2/b - n)
-PASS  F4: full-cap B* = 2(nb-1)/(b H)
+== 1. Theorem 2 where the counting conditions of version 1.0.0 do not apply ==
+PASS  G1 threshold equality: v=(3/7, 2/7, 2/7), b=3/5: sum v=1 and F(lambda)=1 at lambda b=2/7
+PASS  G1 threshold equality: in Omega (margin of (C3) = 1/5, kappa = 3/4 <= 1)
+PASS  G1 threshold equality: k=1, max v > b/2, D from the root-free test agrees
+PASS  G1 threshold equality: (A) fails (max q=1/3), (B) fails (sum 2q=2/3 <= m*=1)
+PASS  G1 threshold equality: not certified by version 1.0.0
+PASS  G1 threshold equality: W* means sum to b, 0<p<=1, rho(sum c - 1)=B
+PASS  G1 threshold equality: v_j=3/7: bound 2B-v_j=1/7 < B=2/7
+PASS  G2 equal values: v=(1/3, 1/3, 1/3), b=3/5: sum v=1 and F(lambda)=1 at lambda b=8/27
+PASS  G2 equal values: in Omega (margin of (C3) = 1/5, kappa = 3/4 <= 1)
+PASS  G2 equal values: k=3, max v > b/2, D from the root-free test agrees
+PASS  G2 equal values: (A) fails (max q=1/9), (B) fails (sum 2q=2/3 <= m*=1)
+PASS  G2 equal values: not certified by version 1.0.0
+PASS  G2 equal values: W* means sum to b, 0<p<=1, rho(sum c - 1)=B
+PASS  G2 equal values: v_j=1/3: bound 2B-v_j=7/27 < B=8/27
+PASS  G3 one capped battlefield, b<1/2: v=(2/5, 1/5, 1/5, 1/5), b=4/9: sum v=1 and F(lambda)=1 at lambda b=1/5
+PASS  G3 one capped battlefield, b<1/2: in Omega (margin of (C3) = 1/3, kappa = 4/7 <= 1)
+PASS  G3 one capped battlefield, b<1/2: k=1, max v > b/2, D from the root-free test agrees
+PASS  G3 one capped battlefield, b<1/2: (A) fails (max q=1/2), (B) fails (sum 2q=1 <= m*=2)
+PASS  G3 one capped battlefield, b<1/2: not certified by version 1.0.0
+PASS  G3 one capped battlefield, b<1/2: W* means sum to b, 0<p<=1, rho(sum c - 1)=B
+PASS  G3 one capped battlefield, b<1/2: v_j=2/5: bound 2B-v_j=0 < B=1/5
+PASS  G4 integer 1/b: v=(5/14, 2/7, 3/14, 1/7), b=1/2: sum v=1 and F(lambda)=1 at lambda b=5/21
+PASS  G4 integer 1/b: in Omega (margin of (C3) = 1/4, kappa = 2/3 <= 1)
+PASS  G4 integer 1/b: k=2, max v > b/2, D from the root-free test agrees
+PASS  G4 integer 1/b: (A) fails (max q=1/3), (B) fails (sum 2q=1 <= m*=1)
+PASS  G4 integer 1/b: not certified by version 1.0.0
+PASS  G4 integer 1/b: W* means sum to b, 0<p<=1, rho(sum c - 1)=B
+PASS  G4 integer 1/b: v_j=2/7: bound 2B-v_j=4/21 < B=5/21
+PASS  G4 integer 1/b: v_j=5/14: bound 2B-v_j=5/42 < B=5/21
+PASS  G5 kappa=1, D full: v=(1/3, 1/3, 1/3), b=1/2: sum v=1 and F(lambda)=1 at lambda b=2/9
+PASS  G5 kappa=1, D full: in Omega (margin of (C3) = 0, kappa = 1 <= 1)
+PASS  G5 kappa=1, D full: k=3, max v > b/2, D from the root-free test agrees
+PASS  G5 kappa=1, D full: not certified by version 1.0.0
+PASS  G5 kappa=1, D full: W* means sum to b, 0<p<=1, rho(sum c - 1)=B
+PASS  G5 kappa=1, D full: v_j=1/3: bound 2B-v_j=1/9 < B=2/9
+PASS  G6 kappa=1, M nonempty: v=(4/7, 3/14, 3/14), b=2/3: sum v=1 and F(lambda)=1 at lambda b=2/7
+PASS  G6 kappa=1, M nonempty: in Omega (margin of (C3) = 0, kappa = 1 <= 1)
+PASS  G6 kappa=1, M nonempty: k=1, max v > b/2, D from the root-free test agrees
+PASS  G6 kappa=1, M nonempty: (A) fails (max q=1/2), (B) fails (sum 2q=1 <= m*=1)
+PASS  G6 kappa=1, M nonempty: not certified by version 1.0.0
+PASS  G6 kappa=1, M nonempty: W* means sum to b, 0<p<=1, rho(sum c - 1)=B
+PASS  G6 kappa=1, M nonempty: v_j=4/7: bound 2B-v_j=0 < B=2/7
+PASS  G7 integer 1/b, D full: v=(1/5, 1/5, 1/5, 1/5, 1/5), b=1/3: sum v=1 and F(lambda)=1 at lambda b=4/25
+PASS  G7 integer 1/b, D full: in Omega (margin of (C3) = 1/3, kappa = 1/2 <= 1)
+PASS  G7 integer 1/b, D full: k=5, max v > b/2, D from the root-free test agrees
+PASS  G7 integer 1/b, D full: (A) fails (max q=1/5), (B) fails (sum 2q=2 <= m*=2)
+PASS  G7 integer 1/b, D full: not certified by version 1.0.0
+PASS  G7 integer 1/b, D full: W* means sum to b, 0<p<=1, rho(sum c - 1)=B
+PASS  G7 integer 1/b, D full: v_j=1/5: bound 2B-v_j=3/25 < B=4/25
+PASS  first row of Table 1: v=(1/3,1/3,1/3), b=11/20, B*=26/99, k=3, kappa=11/13, in the interior (margin of (C3) > 0)
+PASS  G5 and G6 have kappa exactly 1
+PASS  G6: on M, W* has p=1, so its marginal has no atom at 0
+PASS  G1: battlefields 2 and 3 sit exactly at the threshold, c=b
 
-== 2. Identities and counting behind the unified condition ==
-PASS  C3 two forms agree at n=3, b=11/20: 1/10
-PASS  weak multiplier: v_i(1-q_i)/b = B*/b on D at b=11/20
-PASS  C3 two forms agree at n=3, b=11/20: 1/10
-PASS  weak multiplier: v_i(1-q_i)/b = B*/b on D at b=11/20
-PASS  C3 two forms agree at n=4, b=9/25: 2/25
-PASS  weak multiplier: v_i(1-q_i)/b = B*/b on D at b=9/25
-PASS  C3 two forms agree at n=4, b=9/25: 2/25
-PASS  weak multiplier: v_i(1-q_i)/b = B*/b on D at b=9/25
-PASS  C3 two forms agree at n=5, b=1/3: 1/4
-PASS  weak multiplier: v_i(1-q_i)/b = B*/b on D at b=1/3
-PASS  C3 two forms agree at n=4, b=1/2: 1/10
-PASS  weak multiplier: v_i(1-q_i)/b = B*/b on D at b=1/2
-PASS  counting at b=11/20: m*=1, m* b < 1 <= (m*+1) b
-PASS  counting at b=9/25: m*=2, m* b < 1 <= (m*+1) b
-PASS  counting at b=1/3: m*=2, m* b < 1 <= (m*+1) b
-PASS  counting at b=1/2: m*=1, m* b < 1 <= (m*+1) b
-PASS  counting at b=2/7: m*=3, m* b < 1 <= (m*+1) b
-PASS  counting at b=3/10: m*=3, m* b < 1 <= (m*+1) b
+== 2. Low budgets: finite-support strategies, exact best responses ==
+PASS  v=(1/2, 1/2), b=1/2, m=2: both guarantees equal V=1/4
+PASS  v=(1/2, 1/2), b=7/12, m=2: both guarantees equal V=1/4
+PASS  v=(1/2, 1/2), b=133/200, m=2: both guarantees equal V=1/4
+PASS  v=(1/2, 1/2), b=2/3, m=3: both guarantees equal V=1/3
+PASS  v=(1/2, 1/2), b=17/24, m=3: both guarantees equal V=1/3
+PASS  v=(1/2, 1/2), b=899/1200, m=3: both guarantees equal V=1/3
+PASS  v=(1/2, 1/2), b=3/4, m=4: both guarantees equal V=3/8
+PASS  v=(1/2, 1/2), b=31/40, m=4: both guarantees equal V=3/8
+PASS  v=(1/2, 1/2), b=1599/2000, m=4: both guarantees equal V=3/8
+PASS  v=(7/10, 3/10), b=1/2, m=2: both guarantees equal V=21/100
+PASS  v=(7/10, 3/10), b=7/12, m=2: both guarantees equal V=21/100
+PASS  v=(7/10, 3/10), b=133/200, m=2: both guarantees equal V=21/100
+PASS  v=(1/3, 1/3, 1/3), b=1/3, m=2: both guarantees equal V=1/9
+PASS  v=(1/3, 1/3, 1/3), b=11/30, m=2: both guarantees equal V=1/9
+PASS  v=(1/3, 1/3, 1/3), b=599/1500, m=2: both guarantees equal V=1/9
+PASS  v=(1/3, 1/3, 1/3), b=2/5, m=3: both guarantees equal V=4/27
+PASS  v=(1/3, 1/3, 1/3), b=29/70, m=3: both guarantees equal V=4/27
+PASS  v=(1/3, 1/3, 1/3), b=1499/3500, m=3: both guarantees equal V=4/27
+PASS  v=(1/3, 1/3, 1/3), b=3/7, m=4: both guarantees equal V=1/6
+PASS  v=(1/3, 1/3, 1/3), b=55/126, m=4: both guarantees equal V=1/6
+PASS  v=(1/3, 1/3, 1/3), b=311/700, m=4: both guarantees equal V=1/6
+PASS  v=(1/2, 3/10, 1/5), b=1/3, m=2: both guarantees equal V=3/31
+PASS  v=(1/2, 3/10, 1/5), b=11/30, m=2: both guarantees equal V=3/31
+PASS  v=(1/2, 3/10, 1/5), b=599/1500, m=2: both guarantees equal V=3/31
+PASS  v=(1/2, 3/10, 1/5), b=2/5, m=3: both guarantees equal V=4/31
+PASS  v=(1/2, 3/10, 1/5), b=29/70, m=3: both guarantees equal V=4/31
+PASS  v=(1/2, 3/10, 1/5), b=1499/3500, m=3: both guarantees equal V=4/31
+PASS  v=(1/2, 3/10, 1/5), b=3/7, m=4: both guarantees equal V=9/62
+PASS  v=(1/2, 3/10, 1/5), b=55/126, m=4: both guarantees equal V=9/62
+PASS  v=(1/2, 3/10, 1/5), b=311/700, m=4: both guarantees equal V=9/62
+PASS  v=(9/10, 1/20, 1/20), b=1/3, m=2: both guarantees equal V=9/370
+PASS  v=(9/10, 1/20, 1/20), b=11/30, m=2: both guarantees equal V=9/370
+PASS  v=(9/10, 1/20, 1/20), b=599/1500, m=2: both guarantees equal V=9/370
+PASS  v=(9/10, 1/20, 1/20), b=2/5, m=3: both guarantees equal V=6/185
+PASS  v=(9/10, 1/20, 1/20), b=29/70, m=3: both guarantees equal V=6/185
+PASS  v=(9/10, 1/20, 1/20), b=1499/3500, m=3: both guarantees equal V=6/185
+PASS  v=(9/10, 1/20, 1/20), b=3/7, m=4: both guarantees equal V=27/740
+PASS  v=(9/10, 1/20, 1/20), b=55/126, m=4: both guarantees equal V=27/740
+PASS  v=(9/10, 1/20, 1/20), b=311/700, m=4: both guarantees equal V=27/740
+PASS  v=(3/5, 3/10, 1/10), b=1/3, m=2: both guarantees equal V=1/15
+PASS  v=(3/5, 3/10, 1/10), b=11/30, m=2: both guarantees equal V=1/15
+PASS  v=(3/5, 3/10, 1/10), b=599/1500, m=2: both guarantees equal V=1/15
+PASS  v=(1/4, 1/4, 1/4, 1/4), b=1/4, m=2: both guarantees equal V=1/16
+PASS  v=(1/4, 1/4, 1/4, 1/4), b=15/56, m=2: both guarantees equal V=1/16
+PASS  v=(1/4, 1/4, 1/4, 1/4), b=799/2800, m=2: both guarantees equal V=1/16
+PASS  v=(1/4, 1/4, 1/4, 1/4), b=2/7, m=3: both guarantees equal V=1/12
+PASS  v=(1/4, 1/4, 1/4, 1/4), b=41/140, m=3: both guarantees equal V=1/12
+PASS  v=(1/4, 1/4, 1/4, 1/4), b=2099/7000, m=3: both guarantees equal V=1/12
+PASS  v=(2/5, 3/10, 1/5, 1/10), b=1/4, m=2: both guarantees equal V=6/125
+PASS  v=(2/5, 3/10, 1/5, 1/10), b=15/56, m=2: both guarantees equal V=6/125
+PASS  v=(2/5, 3/10, 1/5, 1/10), b=799/2800, m=2: both guarantees equal V=6/125
+PASS  v=(2/5, 3/10, 1/5, 1/10), b=2/7, m=3: both guarantees equal V=8/125
+PASS  v=(2/5, 3/10, 1/5, 1/10), b=41/140, m=3: both guarantees equal V=8/125
+PASS  v=(2/5, 3/10, 1/5, 1/10), b=2099/7000, m=3: both guarantees equal V=8/125
+PASS  v=(1/5, 1/5, 1/5, 1/5, 1/5), b=1/5, m=2: both guarantees equal V=1/25
+PASS  v=(1/5, 1/5, 1/5, 1/5, 1/5), b=19/90, m=2: both guarantees equal V=1/25
+PASS  v=(1/5, 1/5, 1/5, 1/5, 1/5), b=111/500, m=2: both guarantees equal V=1/25
+PASS  v=(1/5, 1/5, 1/5, 1/5, 1/5), b=2/9, m=3: both guarantees equal V=4/75
+PASS  v=(1/5, 1/5, 1/5, 1/5, 1/5), b=53/234, m=3: both guarantees equal V=4/75
+PASS  v=(1/5, 1/5, 1/5, 1/5, 1/5), b=2699/11700, m=3: both guarantees equal V=4/75
+PASS  critical budget: at b=1/n the value is 1/H (n=3, v=(1/2,3/10,1/5): 6/62=3/31)
+PASS  the restriction in Proposition 4 binds: v=(3/5,3/10,1/10) is not balanced
 
-== 3. Cap threshold v_i = B*: D and M marginals coincide ==
-PASS  v=B*=26/99, b=11/20: q=0, 2a=b, p=kappa
-PASS  v=B*=26/99, b=1/3: q=0, 2a=b, p=kappa
-PASS  v=B*=26/99, b=1/2: q=0, 2a=b, p=kappa
-PASS  v=B*=28/193, b=11/20: q=0, 2a=b, p=kappa
-PASS  v=B*=28/193, b=1/3: q=0, 2a=b, p=kappa
-PASS  v=B*=28/193, b=1/2: q=0, 2a=b, p=kappa
-PASS  v=B*=15/68, b=11/20: q=0, 2a=b, p=kappa
-PASS  v=B*=15/68, b=1/3: q=0, 2a=b, p=kappa
-PASS  v=B*=15/68, b=1/2: q=0, 2a=b, p=kappa
+== 3. Equal values: the whole range of b (Corollary 5) ==
+PASS  n=3: equilibrium fails exactly on [1/2, 2/3) at the sampled b, nothing left open
+PASS  n=3: value at b=1/(n-1) is 2/H=2/9, the limit of 2(m-1)/(mH)
+PASS  n=4: equilibrium fails exactly on [1/3, 1/2) at the sampled b, nothing left open
+PASS  n=4: value at b=1/(n-1) is 2/H=1/8, the limit of 2(m-1)/(mH)
+PASS  n=5: equilibrium fails exactly on [1/4, 2/5) at the sampled b, nothing left open
+PASS  n=5: value at b=1/(n-1) is 2/H=2/25, the limit of 2(m-1)/(mH)
+PASS  n=6: equilibrium fails exactly on [1/5, 1/3) at the sampled b, nothing left open
+PASS  n=6: value at b=1/(n-1) is 2/H=1/18, the limit of 2(m-1)/(mH)
+PASS  n=7: equilibrium fails exactly on [1/6, 2/7) at the sampled b, nothing left open
+PASS  n=7: value at b=1/(n-1) is 2/H=2/49, the limit of 2(m-1)/(mH)
+PASS  n=8: equilibrium fails exactly on [1/7, 1/4) at the sampled b, nothing left open
+PASS  n=8: value at b=1/(n-1) is 2/H=1/32, the limit of 2(m-1)/(mH)
+PASS  n=9: equilibrium fails exactly on [1/8, 2/9) at the sampled b, nothing left open
+PASS  n=9: value at b=1/(n-1) is 2/H=2/81, the limit of 2(m-1)/(mH)
+PASS  n=10: equilibrium fails exactly on [1/9, 1/5) at the sampled b, nothing left open
+PASS  n=10: value at b=1/(n-1) is 2/H=1/50, the limit of 2(m-1)/(mH)
 
-== 4. Full-cap equal-value intervals (Corollary 3, Table 1) ==
-   n=3: non-existence b-set (open) = (1/2, 4/7)
-PASS  n=3: matches Table 1 interval (Fraction(1, 2), Fraction(4, 7))
-PASS  n=3, b=15/28: generic solver agrees (k=n, in Omega_o, in R)
-   n=4: non-existence b-set (open) = (1/3, 2/5)
-PASS  n=4: matches Table 1 interval (Fraction(1, 3), Fraction(2, 5))
-PASS  n=4, b=11/30: generic solver agrees (k=n, in Omega_o, in R)
-   n=5: non-existence b-set (open) = (1/4, 4/13)
-PASS  n=5: matches Table 1 interval (Fraction(1, 4), Fraction(4, 13))
-PASS  n=5, b=29/104: generic solver agrees (k=n, in Omega_o, in R)
-   n=6: non-existence b-set (open) = (1/5, 4/15)
-PASS  n=6: matches Table 1 interval (Fraction(1, 5), Fraction(4, 15))
-PASS  n=6, b=7/30: generic solver agrees (k=n, in Omega_o, in R)
-   n=7: non-existence b-set (open) = (1/6, 2/9)
-PASS  n=7: matches Table 1 interval (Fraction(1, 6), Fraction(2, 9))
-PASS  n=7, b=7/36: generic solver agrees (k=n, in Omega_o, in R)
-   n=8: non-existence b-set (open) = (1/7, 4/21)
-PASS  n=8: matches Table 1 interval (Fraction(1, 7), Fraction(4, 21))
-PASS  n=8, b=1/6: generic solver agrees (k=n, in Omega_o, in R)
-   n=9: non-existence b-set (open) = (1/8, 4/23)
-PASS  n=9, b=55/368: generic solver agrees (k=n, in Omega_o, in R)
-   n=10: non-existence b-set (open) = (1/9, 2/13)
-PASS  n=10, b=31/234: generic solver agrees (k=n, in Omega_o, in R)
-PASS  n=3, b=1/2 is a boundary point (kappa = 1), excluded from R
+== 4. Region map on exact grids (Proposition 6) ==
+   n=2: 540 points: low=111, open=165, zero=264
+PASS  n=2: Omega implies (n-1)b >= 1
+PASS  n=2: D empty if and only if max v <= b/2
+PASS  n=2: certified and undecided points of version 1.0.0 are all in the new non-existence region; existence region unchanged
+PASS  n=2: Omega is empty on the grid
+   n=3: 3375 points: lotto=98, low=350, none=435, open=1442, zero=1050
+PASS  n=3: Omega implies (n-1)b >= 1
+PASS  n=3: D empty if and only if max v <= b/2
+PASS  n=3: certified and undecided points of version 1.0.0 are all in the new non-existence region; existence region unchanged
+   n=4: 2115 points: lotto=244, low=158, none=764, open=479, zero=470
+PASS  n=4: Omega implies (n-1)b >= 1
+PASS  n=4: D empty if and only if max v <= b/2
+PASS  n=4: certified and undecided points of version 1.0.0 are all in the new non-existence region; existence region unchanged
+   n=5: 1058 points: lotto=221, low=69, none=519, open=65, zero=184
+PASS  n=5: Omega implies (n-1)b >= 1
+PASS  n=5: D empty if and only if max v <= b/2
+PASS  n=5: certified and undecided points of version 1.0.0 are all in the new non-existence region; existence region unchanged
+PASS  at the version 1.0.0 example n=5, b=1/3 where the old set was not open, both sides are now in the region
+PASS  the new region is not open in the full parameter space: n=3, equal values, b=1/2 in, b=1/2-1e-6 out
+PASS  outside Omega, max v > b/2 does not exclude an equilibrium: n=3, equal values, b=2/5
+PASS  uncovered points exist: (3/5,3/10,1/10) at b=9/20 and (9/10,1/20,1/20) at b=3/5
 
-== 5. Proposition 4(b): points of R at which R is not open ==
-PASS  Proposition 4(b), n=5: sum v = 1, F(lam)=1, B*=28/193
-PASS  Proposition 4(b), n=5: in Omega_o (C3=1/4, kappa=4/7, p=1/3, D-margin=20/193, M-margin=7/386)
-PASS  Proposition 4(b), n=5: (B) holds: sum2q=5/2 > m*=2; (A) fails: max q=5/12
-PASS  Proposition 4(b), n=5: m* jumps from 2 to 3 just below b
-PASS  Proposition 4(b), n=5: sum2q < new m* with margin 1/2 (continuity gives (B) fails nearby)
-PASS  second example, n=4: sum v = 1, F(lam)=1, B*=15/68
-PASS  second example, n=4: in Omega_o (C3=1/10, kappa=5/6, p=1/2, D-margin=5/34, M-margin=3/34)
-PASS  second example, n=4: (B) holds: sum2q=8/5 > m*=1; (A) fails: max q=2/5
-PASS  second example, n=4: m* jumps from 1 to 2 just below b
-PASS  second example, n=4: sum2q < new m* with margin 2/5 (continuity gives (B) fails nearby)
-
-== 6. Majorization comparative statics: non-strict in general, strict example ==
-PASS  k=0 point v=['3/10', '3/10', '1/5', '1/5'], b=7/10: B* = b/2 = 7/20, M-margin 1/20 > 0
-PASS  k=0 point v=['1/4', '1/4', '1/4', '1/4'], b=7/10: B* = b/2 = 7/20, M-margin 1/10 > 0
-PASS  full-cap: B*(F2)=7254/27725 < B*(F1)=26/99 (strict)
+== 5. Concentration at low budgets (Theorem 7(b)) ==
+PASS  b=1/3: V(1/2, 3/10, 1/5)=3/31 < V(2/5, 3/10, 3/10)=6/55
+PASS  b=3/7: V(1/2, 3/10, 1/5)=9/62 < V(2/5, 3/10, 3/10)=9/55
+PASS  b=1/3: V(2/5, 3/10, 3/10)=6/55 < V(1/3, 1/3, 1/3)=1/9
+PASS  b=3/7: V(2/5, 3/10, 3/10)=9/55 < V(1/3, 1/3, 1/3)=1/6
+PASS  b=1/4: V(3/10, 3/10, 1/5, 1/5)=3/50 < V(1/4, 1/4, 1/4, 1/4)=1/16
+PASS  b=3/10: V(3/10, 3/10, 1/5, 1/5)=9/100 < V(1/4, 1/4, 1/4, 1/4)=3/32
 
 == Summary ==
-checks run: 95; passed: 95; failed: 0
+checks run: 154; passed: 154; failed: 0
 ALL PASS

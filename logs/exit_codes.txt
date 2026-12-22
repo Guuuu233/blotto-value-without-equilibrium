@@ -1,4 +1,6 @@
 verify_exit=0
+verify_v1_exit=0
+verify_v1_output_same=0
 figures_exit=0
 fig2_endpoints_same=0
 fig3_counts_same=0

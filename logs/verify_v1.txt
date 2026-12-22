@@ -1,0 +1,118 @@
+== 1. Four exact rational witnesses F1-F4 (Theorem 2 and Proposition 4(a)) ==
+PASS  F1: values sum to 1
+PASS  F1: unique self-consistent rational root
+PASS  F1: spending equation F(lam)=1 exactly
+PASS  F1: B* = 26/99
+PASS  F1: sum 2q = 14/11, m* = 1
+PASS  F1: in Omega_o (C3=1/10, kappa=11/13, max p=2/3, D-margin=7/99)
+PASS  F1: condition (B) holds strictly, so the point is in R
+PASS  F1: 1/b = 20/11 not an integer (m* locally constant; neighbourhood argument applies)
+PASS  F1: full-cap identity sum 2q = 2(2/b - n)
+PASS  F1: full-cap B* = 2(nb-1)/(b H)
+PASS  F2: values sum to 1
+PASS  F2: unique self-consistent rational root
+PASS  F2: spending equation F(lam)=1 exactly
+PASS  F2: B* = 7254/27725
+PASS  F2: sum 2q = 14/11, m* = 1
+PASS  F2: in Omega_o (C3=1/10, kappa=11/13, max p=792/1109, D-margin=5363/110900)
+PASS  F2: condition (B) holds strictly, so the point is in R
+PASS  F2: 1/b = 20/11 not an integer (m* locally constant; neighbourhood argument applies)
+PASS  F2: full-cap identity sum 2q = 2(2/b - n)
+PASS  F2: full-cap B* = 2(nb-1)/(b H)
+PASS  F3: values sum to 1
+PASS  F3: unique self-consistent rational root
+PASS  F3: spending equation F(lam)=1 exactly
+PASS  F3: B* = 11/72
+PASS  F3: sum 2q = 28/9, m* = 2
+PASS  F3: in Omega_o (C3=2/25, kappa=9/11, max p=1/2, D-margin=7/72)
+PASS  F3: condition (B) holds strictly, so the point is in R
+PASS  F3: 1/b = 25/9 not an integer (m* locally constant; neighbourhood argument applies)
+PASS  F3: full-cap identity sum 2q = 2(2/b - n)
+PASS  F3: full-cap B* = 2(nb-1)/(b H)
+PASS  F4: values sum to 1
+PASS  F4: unique self-consistent rational root
+PASS  F4: spending equation F(lam)=1 exactly
+PASS  F4: B* = 138/925
+PASS  F4: sum 2q = 28/9, m* = 2
+PASS  F4: in Omega_o (C3=2/25, kappa=9/11, max p=1242/2035, D-margin=47/925)
+PASS  F4: condition (B) holds strictly, so the point is in R
+PASS  F4: 1/b = 25/9 not an integer (m* locally constant; neighbourhood argument applies)
+PASS  F4: full-cap identity sum 2q = 2(2/b - n)
+PASS  F4: full-cap B* = 2(nb-1)/(b H)
+
+== 2. Identities and counting behind the unified condition ==
+PASS  C3 two forms agree at n=3, b=11/20: 1/10
+PASS  weak multiplier: v_i(1-q_i)/b = B*/b on D at b=11/20
+PASS  C3 two forms agree at n=3, b=11/20: 1/10
+PASS  weak multiplier: v_i(1-q_i)/b = B*/b on D at b=11/20
+PASS  C3 two forms agree at n=4, b=9/25: 2/25
+PASS  weak multiplier: v_i(1-q_i)/b = B*/b on D at b=9/25
+PASS  C3 two forms agree at n=4, b=9/25: 2/25
+PASS  weak multiplier: v_i(1-q_i)/b = B*/b on D at b=9/25
+PASS  C3 two forms agree at n=5, b=1/3: 1/4
+PASS  weak multiplier: v_i(1-q_i)/b = B*/b on D at b=1/3
+PASS  C3 two forms agree at n=4, b=1/2: 1/10
+PASS  weak multiplier: v_i(1-q_i)/b = B*/b on D at b=1/2
+PASS  counting at b=11/20: m*=1, m* b < 1 <= (m*+1) b
+PASS  counting at b=9/25: m*=2, m* b < 1 <= (m*+1) b
+PASS  counting at b=1/3: m*=2, m* b < 1 <= (m*+1) b
+PASS  counting at b=1/2: m*=1, m* b < 1 <= (m*+1) b
+PASS  counting at b=2/7: m*=3, m* b < 1 <= (m*+1) b
+PASS  counting at b=3/10: m*=3, m* b < 1 <= (m*+1) b
+
+== 3. Cap threshold v_i = B*: D and M marginals coincide ==
+PASS  v=B*=26/99, b=11/20: q=0, 2a=b, p=kappa
+PASS  v=B*=26/99, b=1/3: q=0, 2a=b, p=kappa
+PASS  v=B*=26/99, b=1/2: q=0, 2a=b, p=kappa
+PASS  v=B*=28/193, b=11/20: q=0, 2a=b, p=kappa
+PASS  v=B*=28/193, b=1/3: q=0, 2a=b, p=kappa
+PASS  v=B*=28/193, b=1/2: q=0, 2a=b, p=kappa
+PASS  v=B*=15/68, b=11/20: q=0, 2a=b, p=kappa
+PASS  v=B*=15/68, b=1/3: q=0, 2a=b, p=kappa
+PASS  v=B*=15/68, b=1/2: q=0, 2a=b, p=kappa
+
+== 4. Full-cap equal-value intervals (Corollary 3, Table 1) ==
+   n=3: non-existence b-set (open) = (1/2, 4/7)
+PASS  n=3: matches Table 1 interval (Fraction(1, 2), Fraction(4, 7))
+PASS  n=3, b=15/28: generic solver agrees (k=n, in Omega_o, in R)
+   n=4: non-existence b-set (open) = (1/3, 2/5)
+PASS  n=4: matches Table 1 interval (Fraction(1, 3), Fraction(2, 5))
+PASS  n=4, b=11/30: generic solver agrees (k=n, in Omega_o, in R)
+   n=5: non-existence b-set (open) = (1/4, 4/13)
+PASS  n=5: matches Table 1 interval (Fraction(1, 4), Fraction(4, 13))
+PASS  n=5, b=29/104: generic solver agrees (k=n, in Omega_o, in R)
+   n=6: non-existence b-set (open) = (1/5, 4/15)
+PASS  n=6: matches Table 1 interval (Fraction(1, 5), Fraction(4, 15))
+PASS  n=6, b=7/30: generic solver agrees (k=n, in Omega_o, in R)
+   n=7: non-existence b-set (open) = (1/6, 2/9)
+PASS  n=7: matches Table 1 interval (Fraction(1, 6), Fraction(2, 9))
+PASS  n=7, b=7/36: generic solver agrees (k=n, in Omega_o, in R)
+   n=8: non-existence b-set (open) = (1/7, 4/21)
+PASS  n=8: matches Table 1 interval (Fraction(1, 7), Fraction(4, 21))
+PASS  n=8, b=1/6: generic solver agrees (k=n, in Omega_o, in R)
+   n=9: non-existence b-set (open) = (1/8, 4/23)
+PASS  n=9, b=55/368: generic solver agrees (k=n, in Omega_o, in R)
+   n=10: non-existence b-set (open) = (1/9, 2/13)
+PASS  n=10, b=31/234: generic solver agrees (k=n, in Omega_o, in R)
+PASS  n=3, b=1/2 is a boundary point (kappa = 1), excluded from R
+
+== 5. Proposition 4(b): points of R at which R is not open ==
+PASS  Proposition 4(b), n=5: sum v = 1, F(lam)=1, B*=28/193
+PASS  Proposition 4(b), n=5: in Omega_o (C3=1/4, kappa=4/7, p=1/3, D-margin=20/193, M-margin=7/386)
+PASS  Proposition 4(b), n=5: (B) holds: sum2q=5/2 > m*=2; (A) fails: max q=5/12
+PASS  Proposition 4(b), n=5: m* jumps from 2 to 3 just below b
+PASS  Proposition 4(b), n=5: sum2q < new m* with margin 1/2 (continuity gives (B) fails nearby)
+PASS  second example, n=4: sum v = 1, F(lam)=1, B*=15/68
+PASS  second example, n=4: in Omega_o (C3=1/10, kappa=5/6, p=1/2, D-margin=5/34, M-margin=3/34)
+PASS  second example, n=4: (B) holds: sum2q=8/5 > m*=1; (A) fails: max q=2/5
+PASS  second example, n=4: m* jumps from 1 to 2 just below b
+PASS  second example, n=4: sum2q < new m* with margin 2/5 (continuity gives (B) fails nearby)
+
+== 6. Majorization comparative statics: non-strict in general, strict example ==
+PASS  k=0 point v=['3/10', '3/10', '1/5', '1/5'], b=7/10: B* = b/2 = 7/20, M-margin 1/20 > 0
+PASS  k=0 point v=['1/4', '1/4', '1/4', '1/4'], b=7/10: B* = b/2 = 7/20, M-margin 1/10 > 0
+PASS  full-cap: B*(F2)=7254/27725 < B*(F1)=26/99 (strict)
+
+== Summary ==
+checks run: 95; passed: 95; failed: 0
+ALL PASS
